@@ -1,0 +1,80 @@
+name: LyxxisCore
+version: ${project.version}
+main: com.lyxxis.core.LyxxisCore
+api-version: '1.21'
+description: A simple core plugin for Minecraft with essential features.
+authors: [lyxxis]
+
+commands:
+  setwarp:
+    description: Set a warp at your current location.
+    usage: /setwarp <name>
+    permission: lyxxiscore.warp.set
+  warp:
+    description: Teleport to a warp.
+    usage: /warp <name>
+    permission: lyxxiscore.warp.use
+  delwarp:
+    description: Delete a warp.
+    usage: /delwarp <name>
+    permission: lyxxiscore.warp.delete
+  closewarp:
+    description: Close (disable) a warp so players cannot use it.
+    usage: /closewarp <name>
+    permission: lyxxiscore.warp.close
+  openwarp:
+    description: Open (enable) a warp so players can use it.
+    usage: /openwarp <name>
+    permission: lyxxiscore.warp.open
+  gmc:
+    description: Switch to Creative gamemode.
+    usage: /gmc [player]
+    permission: lyxxiscore.gamemode.creative
+  gms:
+    description: Switch to Survival gamemode.
+    usage: /gms [player]
+    permission: lyxxiscore.gamemode.survival
+  gma:
+    description: Switch to Adventure gamemode.
+    usage: /gma [player]
+    permission: lyxxiscore.gamemode.adventure
+  gmsp:
+    description: Switch to Spectator gamemode.
+    usage: /gmsp [player]
+    permission: lyxxiscore.gamemode.spectator
+  bypassblockrestriction:
+    description: Toggle the block-interaction restriction bypass.
+    usage: /bypassblockrestriction
+    permission: lyxxiscore.bypass.blockrestriction
+
+permissions:
+  lyxxiscore.warp.set:
+    description: Allows setting warps.
+    default: op
+  lyxxiscore.warp.use:
+    description: Allows using warps.
+    default: true
+  lyxxiscore.warp.delete:
+    description: Allows deleting warps.
+    default: op
+  lyxxiscore.warp.close:
+    description: Allows closing warps.
+    default: op
+  lyxxiscore.warp.open:
+    description: Allows opening warps.
+    default: op
+  lyxxiscore.gamemode.creative:
+    description: Allows switching to Creative gamemode.
+    default: op
+  lyxxiscore.gamemode.survival:
+    description: Allows switching to Survival gamemode.
+    default: op
+  lyxxiscore.gamemode.adventure:
+    description: Allows switching to Adventure gamemode.
+    default: op
+  lyxxiscore.gamemode.spectator:
+    description: Allows switching to Spectator gamemode.
+    default: op
+  lyxxiscore.bypass.blockrestriction:
+    description: Allows bypassing block interaction restrictions.
+    default: op
