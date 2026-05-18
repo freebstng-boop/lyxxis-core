@@ -71,7 +71,8 @@ public class WarpManager {
             String worldName = warpsConfig.getString(path + "world");
             World world = Bukkit.getWorld(worldName);
             if (world == null) {
-                plugin.getLogger().warning("Warp '" + name + "' references unknown world '" + worldName + "'. Skipping.");
+                plugin.getLogger().warning("Warp '" + name + "' references unknown world '" + worldName
+                        + "'. Ensure the world is loaded, then restart/reload to restore this warp.");
                 continue;
             }
             double x = warpsConfig.getDouble(path + "x");

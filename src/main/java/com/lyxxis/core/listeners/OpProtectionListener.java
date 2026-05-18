@@ -5,8 +5,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import org.bukkit.event.server.RemoteServerCommandEvent;
-import org.bukkit.event.server.ServerCommandEvent;
 
 /**
  * Restricts the /op and /deop commands so that only the player "lyxxis"
@@ -33,19 +31,7 @@ public class OpProtectionListener implements Listener {
         }
     }
 
-    /**
-     * Console commands are allowed through unchanged — this listener does NOT
-     * restrict console.
-     */
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onServerCommand(ServerCommandEvent event) {
-        // Console is allowed to /op and /deop freely. No action needed.
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onRemoteServerCommand(RemoteServerCommandEvent event) {
-        // RCON is also allowed to /op and /deop freely. No action needed.
-    }
+    // Console and RCON are not restricted — no handlers needed.
 
     // -------------------------------------------------------------------------
     // Helper

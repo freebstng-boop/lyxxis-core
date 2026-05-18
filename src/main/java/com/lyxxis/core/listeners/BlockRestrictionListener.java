@@ -7,7 +7,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.entity.EntitySpawnEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.Collections;
@@ -68,18 +67,5 @@ public class BlockRestrictionListener implements Listener {
         if (!hasBypass(player)) {
             event.setCancelled(true);
         }
-    }
-
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void onEntitySpawn(EntitySpawnEvent event) {
-        // Only block spawning triggered by a player (e.g. spawn eggs, dispensers driven by players)
-        // We check if any non-bypassed player triggered this by listening to the cause via damage source.
-        // For simplicity we cancel mob spawns caused by players who haven't bypassed.
-        // This is handled in PlayerInteractEvent (spawn eggs are items used via interact).
-        // Entity spawns from the world/natural/plugins are allowed here.
-        // We only need to cancel entity spawns caused directly by a player action.
-        // Since Bukkit does not directly associate EntitySpawnEvent with a player,
-        // spawn-egg usage is already blocked via onPlayerInteract above (right-click is cancelled).
-        // Nothing additional needed here for general spawning; leave this handler as a safety hook.
     }
 }
