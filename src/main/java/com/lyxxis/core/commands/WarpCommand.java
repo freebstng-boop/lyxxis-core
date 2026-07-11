@@ -4,11 +4,15 @@ import com.lyxxis.core.LyxxisCore;
 import com.lyxxis.core.managers.WarpManager;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
-public class WarpCommand implements CommandExecutor {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class WarpCommand implements TabExecutor {
 
     private final LyxxisCore plugin;
 
@@ -58,6 +62,10 @@ public class WarpCommand implements CommandExecutor {
                     return true;
                 }
                 WarpManager.WarpData data = wm.getWarp(name);
+                if (data == null) {
+                    player.sendMessage(ChatColor.RED + "Warp '" + name + "' is unavailable right now.");
+                    return true;
+                }
                 if (!data.isOpen()) {
                     player.sendMessage(ChatColor.RED + "Warp '" + name + "' is currently closed.");
                     return true;
@@ -118,5 +126,26 @@ public class WarpCommand implements CommandExecutor {
             }
         }
         return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length != 1) {
+            return Collections.emptyList();
+        }
+
+        String cmd = command.getName().toLowerCase();
+        if (!(cmd.equals("warp") || cmd.equals("delwarp") || cmd.equals("openwarp") || cmd.equals("closewarp"))) {
+            return Collections.emptyList();
+        }
+
+        String prefix = args[0].toLowerCase();
+        List<String> matches = new ArrayList<>();
+        for (String warp : plugin.getWarpManager().getWarpNames()) {
+            if (warp.startsWith(prefix)) {
+                matches.add(warp);
+            }
+        }
+        return matches;
     }
 }

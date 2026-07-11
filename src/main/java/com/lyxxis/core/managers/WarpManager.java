@@ -9,8 +9,11 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.TreeSet;
 import java.util.Set;
 
 public class WarpManager {
@@ -91,6 +94,11 @@ public class WarpManager {
         for (Map.Entry<String, WarpData> entry : warps.entrySet()) {
             String path = "warps." + entry.getKey() + ".";
             Location loc = entry.getValue().getLocation();
+            if (loc == null || loc.getWorld() == null) {
+                plugin.getLogger().warning("Skipping warp '" + entry.getKey()
+                        + "' while saving because its location/world is invalid.");
+                continue;
+            }
             warpsConfig.set(path + "world", loc.getWorld().getName());
             warpsConfig.set(path + "x", loc.getX());
             warpsConfig.set(path + "y", loc.getY());
@@ -111,12 +119,17 @@ public class WarpManager {
     // -------------------------------------------------------------------------
 
     public void setWarp(String name, Location location) {
-        warps.put(name.toLowerCase(), new WarpData(location, true));
+        String key = normalizeWarpName(name);
+        if (key == null || location == null || location.getWorld() == null) {
+            return;
+        }
+        warps.put(key, new WarpData(location, true));
         saveWarps();
     }
 
     public boolean deleteWarp(String name) {
-        if (warps.remove(name.toLowerCase()) != null) {
+        String key = normalizeWarpName(name);
+        if (key != null && warps.remove(key) != null) {
             saveWarps();
             return true;
         }
@@ -124,15 +137,19 @@ public class WarpManager {
     }
 
     public boolean warpExists(String name) {
-        return warps.containsKey(name.toLowerCase());
+        String key = normalizeWarpName(name);
+        return key != null && warps.containsKey(key);
     }
 
     public WarpData getWarp(String name) {
-        return warps.get(name.toLowerCase());
+        String key = normalizeWarpName(name);
+        return key == null ? null : warps.get(key);
     }
 
     public boolean closeWarp(String name) {
-        WarpData data = warps.get(name.toLowerCase());
+        String key = normalizeWarpName(name);
+        if (key == null) return false;
+        WarpData data = warps.get(key);
         if (data == null) return false;
         data.setOpen(false);
         saveWarps();
@@ -140,7 +157,9 @@ public class WarpManager {
     }
 
     public boolean openWarp(String name) {
-        WarpData data = warps.get(name.toLowerCase());
+        String key = normalizeWarpName(name);
+        if (key == null) return false;
+        WarpData data = warps.get(key);
         if (data == null) return false;
         data.setOpen(true);
         saveWarps();
@@ -148,6 +167,14 @@ public class WarpManager {
     }
 
     public Set<String> getWarpNames() {
-        return warps.keySet();
+        return Collections.unmodifiableSet(new TreeSet<>(warps.keySet()));
+    }
+
+    private String normalizeWarpName(String name) {
+        if (name == null) {
+            return null;
+        }
+        String normalized = name.trim().toLowerCase(Locale.ROOT);
+        return normalized.isEmpty() ? null : normalized;
     }
 }
